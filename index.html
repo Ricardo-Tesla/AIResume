@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="9" y1="13" x2="15" y2="13"/>
+        <line x1="9" y1="17" x2="13" y2="17"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">Resume<span>AI</span></span>
+  </a>
+  <div class="nav-steps">
+    <div class="nav-step active"><div class="nav-step-num"><span class="step-num-text">1</span></div> Personal</div>
+    <div class="nav-step"><div class="nav-step-num"><span class="step-num-text">2</span></div> Experience</div>
+    <div class="nav-step"><div class="nav-step-num"><span class="step-num-text">3</span></div> Skills</div>
+    <div class="nav-step"><div class="nav-step-num"><span class="step-num-text">4</span></div> Finalize</div>
+  </div>
+  <button class="nav-save">Auto-saved</button>
+</nav>
+
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<div class="main">
+  <div class="form-panel">
+    <div class="form-header">
+      <div class="step-eyebrow">
+        <span class="step-badge" id="step-badge">Step 1 of 4</span>
+        <span class="step-pct" id="step-pct">25% complete</span>
+      </div>
+      <h1 id="form-title">Personal information</h1>
+      <p id="form-hint">Start with the basics. This will appear at the top of your resume.</p>
+    </div>
+
+    <div class="form-body">
+      <div id="step-1" class="step-enter">
+        <div class="field-row">
+          <div class="field-group"><label for="fname">First name</label><input type="text" id="fname" placeholder="Jane"/></div>
+          <div class="field-group"><label for="lname">Last name</label><input type="text" id="lname" placeholder="Doe"/></div>
+        </div>
+        <div class="field-group"><label for="jobtitle">Target job title</label><input type="text" id="jobtitle" placeholder="e.g. Frontend Developer"/></div>
+        <div class="section-divider">Contact</div>
+        <div class="field-group"><label for="email">Email address</label><input type="email" id="email" placeholder="jane@email.com"/></div>
+        <div class="field-row">
+          <div class="field-group"><label for="phone">Phone</label><input type="tel" id="phone" placeholder="+250 780 000 000"/></div>
+          <div class="field-group"><label for="location">Location</label><input type="text" id="location" placeholder="Kigali, Rwanda"/></div>
+        </div>
+        <div class="field-group"><label for="linkedin">Portfolio / LinkedIn <span class="opt">(optional)</span></label><input type="url" id="linkedin" placeholder="https://linkedin.com/in/..."/></div>
+        <div class="section-divider">Summary</div>
+        <div class="field-group">
+          <label for="summary">Professional summary <span class="opt">(AI can write this)</span></label>
+          <textarea id="summary" placeholder="A brief paragraph about who you are..."></textarea>
+          <button class="ai-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Generate with AI</button>
+          <div class="ai-loading"><div class="ai-spinner"></div> Writing your summary...</div>
+        </div>
+      </div>
+
+      <div id="step-2" style="display:none">
+        <div class="exp-block">
+          <div class="exp-block-header"><span class="exp-block-label">Experience #1</span><button class="remove-btn">x</button></div>
+          <div class="field-group"><label>Job title</label><input type="text" placeholder="e.g. Software Engineer"/></div>
+          <div class="field-row">
+            <div class="field-group"><label>Company</label><input type="text" placeholder="Company name"/></div>
+            <div class="field-group"><label>Location</label><input type="text" placeholder="City or Remote"/></div>
+          </div>
+          <div class="field-row">
+            <div class="field-group"><label>Start date</label><input type="text" placeholder="Jan 2022"/></div>
+            <div class="field-group"><label>End date</label><input type="text" placeholder="Present"/></div>
+          </div>
+          <div class="field-group">
+            <label>What did you do? <span class="opt">one point per line</span></label>
+            <textarea placeholder="Developed features for the product&#10;Worked with the design team&#10;Improved performance by 30%"></textarea>
+            <button class="ai-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Polish bullets with AI</button>
+          </div>
+        </div>
+        <button class="add-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add another position</button>
+      </div>
+
+      <div id="step-3" style="display:none">
+        <div class="section-divider">Education</div>
+        <div class="exp-block">
+          <div class="field-group"><label>Degree / Certificate</label><input type="text" placeholder="BSc Computer Science"/></div>
+          <div class="field-row">
+            <div class="field-group"><label>School / University</label><input type="text" placeholder="University of Kigali"/></div>
+            <div class="field-group"><label>Year</label><input type="text" placeholder="2023"/></div>
+          </div>
+        </div>
+        <div class="section-divider" style="margin-top:6px">Skills</div>
+        <div class="field-group">
+          <label>Your skills <span class="opt">press Enter to add</span></label>
+          <div class="skills-tags" id="skills-tags">
+            <div class="skill-tag">HTML/CSS <button onclick="this.parentElement.remove()">x</button></div>
+            <div class="skill-tag">JavaScript <button onclick="this.parentElement.remove()">x</button></div>
+            <div class="skill-tag">Figma <button onclick="this.parentElement.remove()">x</button></div>
+          </div>
+          <input type="text" id="skill-input" placeholder="Type a skill and press Enter..."/>
+          <button class="ai-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Suggest skills for my role</button>
+        </div>
+      </div>
+
+      <div id="step-4" style="display:none">
+        <div style="text-align:center;padding:28px 0 20px">
+          <div class="finalize-check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4F7F84" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div style="font-family:var(--font-display);font-size:22px;color:var(--ink);margin-bottom:8px">Looking great!</div>
+          <div style="font-size:13px;color:var(--ink-3);line-height:1.6;max-width:280px;margin:0 auto">Review the preview on the right, then download your PDF.</div>
+        </div>
+        <div style="background:var(--teal-ghost);border:1.5px solid var(--teal-pale);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:11px;font-weight:700;color:var(--teal-dark);text-transform:uppercase;letter-spacing:0.08em">Choose a template</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="background:var(--white);border:2px solid var(--teal);border-radius:8px;padding:10px 0;font-size:12px;font-weight:700;color:var(--teal);text-align:center;cursor:pointer">Classic Teal</div>
+            <div style="background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:10px 0;font-size:12px;font-weight:700;color:var(--ink-3);text-align:center;cursor:pointer">Minimal Dark</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <button class="btn-back" id="btn-back" style="visibility:hidden">&#8592; Back</button>
+      <button class="btn-next" id="btn-next">Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+
+  <div class="preview-panel">
+    <div class="preview-toolbar">
+      <div class="preview-toolbar-left">
+        <h2>Live preview</h2>
+        <div class="live-badge"><div class="live-dot"></div> Live</div>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn-toolbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Templates</button>
+        <button class="btn-toolbar primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download PDF</button>
+      </div>
+    </div>
+    <div class="preview-scroll">
+      <div class="resume-doc">
+        <div class="resume-header">
+          <div class="resume-name" id="preview-name">Jane Doe</div>
+          <div class="resume-title-bar"><div class="resume-title-accent"></div><div class="resume-job-title" id="preview-title">Frontend Developer</div></div>
+          <div class="resume-contacts">
+            <div class="resume-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span id="preview-email">jane@email.com</span></div>
+            <div class="resume-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span id="preview-phone">+250 780 000 000</span></div>
+            <div class="resume-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="preview-location">Kigali, Rwanda</span></div>
+          </div>
+        </div>
+        <div class="resume-accent-strip"></div>
+        <div class="resume-body">
+          <div class="resume-main">
+            <div class="resume-section">
+              <div class="resume-section-title">Professional summary</div>
+              <div class="resume-summary" id="preview-summary">A passionate frontend developer with experience building clean, responsive web interfaces. Skilled in HTML, CSS, JavaScript, and design tools like Figma.</div>
+            </div>
+            <div class="resume-section">
+              <div class="resume-section-title">Work experience</div>
+              <div class="resume-exp-item">
+                <div class="resume-exp-top"><div class="resume-exp-role">Software Engineer</div><div class="resume-exp-date">Jan 2022 — Present</div></div>
+                <div class="resume-exp-company">Acme Corp · Kigali</div>
+                <ul class="resume-exp-bullets">
+                  <li>Developed and maintained key features for the company's main web platform</li>
+                  <li>Collaborated with the design team to implement pixel-perfect UIs</li>
+                  <li>Improved page load performance by 30% through code optimization</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="resume-side">
+            <div class="resume-section">
+              <div class="resume-section-title">Skills</div>
+              <div class="resume-skill-item">HTML / CSS</div>
+              <div class="resume-skill-item">JavaScript</div>
+              <div class="resume-skill-item">Figma</div>
+              <div class="resume-skill-item">React</div>
+              <div class="resume-skill-item">Git / GitHub</div>
+            </div>
+            <div class="resume-section" style="margin-top:16px">
+              <div class="resume-section-title">Education</div>
+              <div class="resume-edu-degree">BSc Computer Science</div>
+              <div class="resume-edu-school">University of Kigali</div>
+              <div class="resume-edu-year">2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
