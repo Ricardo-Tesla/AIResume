@@ -1,7 +1,7 @@
 let currentStep = 1;
 const totalSteps = 4;
 
-const GEMINI_KEY = "AIzaSyA3czrIyQzg1tV1pZlcpIaF1fR4fUrm0o8";
+const GEMINI_KEY = "";
 
 const stepLabels = [
   'Personal information',
